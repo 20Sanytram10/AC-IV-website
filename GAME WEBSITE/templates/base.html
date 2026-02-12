@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Document</title>
+</head>
+    
+<header>
+    <nav>
+        <a href="/" class="{% if active == 'home' %} active {% endif %}">Home</a>
+        <a href="/about" class="{% if active == 'about' %} active {% endif %}">About</a>
+        <a href="/gameplay" class="{% if active == 'gameplay' %} active {% endif %}">Gameplay</a>
+        <a href="/history" class="{% if active == 'history' %} active {% endif %}">History</a>
+        <a href="/tips" class="{% if active == 'tips' %} active {% endif %}">Tips</a>
+    </nav>
+</header>
+
+<script>
+  const cheatCode = [
+    "ArrowUp",
+    "ArrowUp",
+    "ArrowDown",
+    "ArrowDown",
+    "ArrowLeft",
+    "ArrowRight",
+    "ArrowLeft"
+  ];
+  let input = [];
+  let pirateCursor = null;
+
+  window.addEventListener("keydown", (e) => {
+    if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+
+    input.push(e.key);
+    if (input.length > cheatCode.length) input.shift();
+
+    if (cheatCode.every((key, i) => key === input[i])) {
+      activatePirateCursor();
+      input = [];
+    }
+  });
+
+  function activatePirateCursor() {
+    if (pirateCursor) return;
+
+    document.body.classList.add("egg-cursor");
+
+    pirateCursor = document.createElement("div");
+    pirateCursor.textContent = "🏴‍☠️";
+    pirateCursor.style.position = "fixed";
+    pirateCursor.style.pointerEvents = "none";
+    pirateCursor.style.fontSize = "22px";
+    pirateCursor.style.zIndex = "9999";
+
+    document.body.appendChild(pirateCursor);
+
+    document.addEventListener("mousemove", movePirate);
+  }
+
+  function movePirate(e) {
+    pirateCursor.style.left = e.clientX + "px";
+    pirateCursor.style.top = e.clientY + "px";
+  }
+</script>
+
+<body>
+
+    <main>
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+</body>
+
+<footer>
+    <div align="center">
+        <p class="size">Made by Martynas Sinius</p>
+        <p class="size">Project by CodeAcademyKids</p>
+        <p class="size">Help by ChatGPT</p>
+    </div>
+    
+
+</footer>
+</html>
